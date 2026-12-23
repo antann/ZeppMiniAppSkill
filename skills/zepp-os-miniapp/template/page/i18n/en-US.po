@@ -1,0 +1,47 @@
+msgid "ready"
+msgstr "Ready"
+
+msgid "record"
+msgstr "Record"
+
+msgid "stop"
+msgstr "Stop"
+
+msgid "recording"
+msgstr "Recording…"
+
+msgid "saved"
+msgstr "Saved"
+
+msgid "sending"
+msgstr "Sending"
+
+msgid "delivered"
+msgstr "Delivered to phone"
+
+msgid "waiting_phone"
+msgstr "Waiting for phone"
+
+msgid "no_data"
+msgstr "No audio recorded"
+
+msgid "mic_denied"
+msgstr "Microphone denied"
+
+msgid "rejected"
+msgstr "Refused by phone"
+
+msgid "rec_failed"
+msgstr "Recording failed"
+
+msgid "err_token"
+msgstr "Wrong token"
+
+msgid "err_version"
+msgstr "Update the phone app"
+
+msgid "err_hash"
+msgstr "Transfer corrupted, will retry"
+
+msgid "err_unexpected"
+msgstr "Unexpected error"

@@ -1,0 +1,67 @@
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL = ROOT / "skills" / "zepp-os-miniapp"
+TEMPLATE = SKILL / "template"
+SKIP_DIRS = {".git", ".superpowers", "__pycache__", ".pytest_cache", "node_modules", "dist", "build", ".gradle", ".kotlin"}
+# Untracked: private terms must not be listed in a public file (see CONTRIBUTING.md).
+PRIVATE_TERMS = ROOT / ".private-terms"
+
+
+def text_files():
+    for p in ROOT.rglob("*"):
+        if p.is_file() and not SKIP_DIRS & set(p.relative_to(ROOT).parts) and p.suffix != ".png" and p != PRIVATE_TERMS:
+            yield p, p.read_text(encoding="utf-8")
+
+
+def test_skill_frontmatter():
+    text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    assert text.startswith("---\n")
+    head, body = text[4:].split("\n---\n", 1)
+    meta = dict(line.split(": ", 1) for line in head.splitlines())
+    assert meta["name"] == SKILL.name
+    assert 50 <= len(meta["description"]) <= 1024
+    assert ": " not in meta["description"], "would need quotes in YAML"
+    assert len(body.splitlines()) <= 300
+
+
+DOCS = [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md")), *sorted(ROOT.glob("*.md")),
+        ROOT / "prompts" / "chat-assistant.md"]
+PREFIXES = ("scripts/", "utils/", "references/", "template/", "android-bridge/", "prompts/", "skills/", "tools/", "tests/")
+
+
+@pytest.mark.parametrize("doc", DOCS, ids=lambda p: p.name)
+def test_links_resolve(doc):
+    text = doc.read_text(encoding="utf-8")
+    links = {r for r in re.findall(r"\]\(([^)#\s]+)\)", text) if not r.startswith("http")}
+    paths = {r for r in re.findall(r"`([A-Za-z0-9_./-]+)`", text) if r.startswith(PREFIXES)}
+    # The skill ships alone: its docs may only point inside it.
+    bases = (SKILL, TEMPLATE) if SKILL in doc.parents else (ROOT, SKILL)
+    assert [r for r in links if not (doc.parent / r).exists()] == []
+    assert [r for r in paths if not any((base / r).exists() for base in bases)] == []
+
+
+def test_template_ships_no_real_values():
+    assert "BRIDGE_TOKEN = 'CHANGE_ME'" in (TEMPLATE / "utils" / "config.js").read_text(encoding="utf-8")
+    assert json.loads((TEMPLATE / "app.json").read_text(encoding="utf-8"))["app"]["appId"] == 20001
+
+
+def test_translations_cover_every_key():
+    page = (TEMPLATE / "page" / "index.js").read_text(encoding="utf-8")
+    used = set(re.findall(r"getText\('(\w+)'\)", page)) | set(re.findall(r"\? '(\w+)' : '\w+'\)", page))
+    used |= {"saved", "no_data", "waiting_phone", "err_token", "err_version", "err_hash", "err_unexpected"}
+    for po in (TEMPLATE / "page" / "i18n").glob("*.po"):
+        assert used == set(re.findall(r'msgid "(\w+)"', po.read_text(encoding="utf-8"))), po.name
+
+
+def test_no_private_data():
+    if not PRIVATE_TERMS.is_file():
+        pytest.skip(f"{PRIVATE_TERMS.name} not found: private-data check skipped")
+    terms = [t.strip().lower() for t in PRIVATE_TERMS.read_text(encoding="utf-8").splitlines()
+             if t.strip() and not t.startswith("#")]
+    assert terms, f"{PRIVATE_TERMS.name} is empty"
+    assert [str(p.relative_to(ROOT)) for p, text in text_files() if any(t in text.lower() for t in terms)] == []

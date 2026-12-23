@@ -1,0 +1,47 @@
+msgid "ready"
+msgstr "Pronto"
+
+msgid "record"
+msgstr "Registra"
+
+msgid "stop"
+msgstr "Stop"
+
+msgid "recording"
+msgstr "Registrazione…"
+
+msgid "saved"
+msgstr "Salvato"
+
+msgid "sending"
+msgstr "Invio"
+
+msgid "delivered"
+msgstr "Consegnato al telefono"
+
+msgid "waiting_phone"
+msgstr "In attesa del telefono"
+
+msgid "no_data"
+msgstr "Nessun audio"
+
+msgid "mic_denied"
+msgstr "Microfono negato"
+
+msgid "rejected"
+msgstr "Rifiutato dal telefono"
+
+msgid "rec_failed"
+msgstr "Registrazione non riuscita"
+
+msgid "err_token"
+msgstr "Token non valido"
+
+msgid "err_version"
+msgstr "Aggiorna l'app sul telefono"
+
+msgid "err_hash"
+msgstr "Invio corrotto, si riprova"
+
+msgid "err_unexpected"
+msgstr "Errore imprevisto"

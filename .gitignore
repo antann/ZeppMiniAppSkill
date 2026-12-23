@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+dist/
+build/
+.gradle/
+.kotlin/
+node_modules/
+package-lock.json
+.pytest_cache/
+*.zab
+.superpowers/
+.private-terms
+.vscode/
+.idea/
