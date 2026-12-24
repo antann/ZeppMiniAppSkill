@@ -63,7 +63,7 @@ The compiler (`qjsc`) and the runtime are pickier than Node:
 
 - a single `await` inside a `try`; move the rest to another async function;
 - no class fields (`class A { x = 1 }`): assign in the constructor;
-- no `.at()`; repeat with chained `setTimeout` from `@zos/timer` rather than `setInterval`;
+- no `.at()`; repeat with chained `setTimeout`, a global function, rather than `setInterval`;
 - no DOM, `fetch`, `btoa`, `crypto.randomUUID` or Node modules.
 
 ## Common errors
@@ -73,15 +73,15 @@ The compiler (`qjsc`) and the runtime are pickier than Node:
 | `InternalError: unconsistent stack size` in `zeus build` | `qjsc` bug: `await f(await g())` inside `try/finally`, even when the nesting comes from bundling. Leave a single `await` in the `try` |
 | `SyntaxError: invalid property name` in `zeus preview` | ZML 0.0.50 has a class field called `set`. `template/scripts/patch-zml.mjs` rewrites it on `npm install`. Check again when updating ZML |
 | Recording does not start | `device:os.mic` goes in `app.json` **and** must be requested at runtime with `requestPermission` |
-| 0-byte audio file | Missing subfolder in `data://`, or read before the encoder finished: wait until the size is stable (`utils/wait-size.js`) |
-| SHA-256 always `e3b0c442…` | That is the hash of zero bytes: on the Active 2 `@zos/crypto` ignores `Uint8Array` chunks. Use `utils/sha256.js` |
-| Android does not play the `.opus` | It is not Ogg but a Zepp container. See `references/android-bridge.md` |
+| 0-byte audio file | Missing subfolder in `data://`, or read before the encoder finished: wait until the size is stable (snippet in `references/device-api.md`) |
+| SHA-256 always `e3b0c442…` | That is the hash of zero bytes: on the Active 2 `@zos/crypto` ignores `Uint8Array` chunks. Use a plain JavaScript SHA-256, see `references/device-api.md` |
+| A `.opus` from the watch does not open elsewhere | It is a Zepp container, not Ogg; on the watch play it with `Player`. See `references/device-api.md` |
 | `httpRequest` "succeeds" but the server answered 500 | ZML does not reject on 4xx/5xx: check `res.status` |
 | `res.body` sometimes a string, sometimes an object | Normal, depends on the phone: handle both |
 | Requests cut after 10 s | Default `fetch` timeout in the Side Service: pass `timeout` in the parameters |
 | `this.log.log is not a function`, page stuck | In ZML pages `this.log` is a function: `this.log(…)`, `this.error(…)` |
 | Timers never fire in an App Service | There is no `setTimeout` there: use `onPerMinute` of the `Time` sensor or `@zos/alarm` |
-| Recording or upload cut short | Screen off = page paused, then closed. Lowering the wrist turns it off too: `setPageBrightTime` **and** `pauseDropWristScreenOff` (`utils/screen.js`) |
+| Recording or upload cut short | Screen off = page paused, then closed. Lowering the wrist turns it off too: `setPageBrightTime` **and** `pauseDropWristScreenOff`, see `references/device-api.md` |
 | Images not found | Folders in `assets/` must be named `<target>.<st>`, e.g. `default.r` |
 
 ## Before saying "done"

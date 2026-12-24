@@ -45,6 +45,32 @@ def test_links_resolve(doc):
     assert [r for r in paths if not any((base / r).exists() for base in bases)] == []
 
 
+REFERENCES = SKILL / "references"
+API_REFERENCES = ["device-api.md"]
+API_ROW = re.compile(r"^\| \[`(\w+)`\]\(https://docs\.zepp\.com/docs/reference/\S+/\) \| \d\.\d \|", re.M)
+# Lower-case objects documented on the page of the API that takes them.
+CONSTANTS = {"widget", "prop", "align", "text_style", "event", "id", "codec"}
+
+
+def api_rows(name):
+    return API_ROW.findall((REFERENCES / name).read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("name", API_REFERENCES)
+def test_api_rows_have_source_and_level(name):
+    rows = re.findall(r"^\| \[", (REFERENCES / name).read_text(encoding="utf-8"), re.M)
+    assert len(rows) >= 10
+    assert len(api_rows(name)) == len(rows)
+
+
+def test_imported_apis_are_listed():
+    listed = {api for name in API_REFERENCES for api in api_rows(name)}
+    for doc in REFERENCES.glob("*.md"):
+        for names in re.findall(r"import \{([^}]+)\} from '@zos/", doc.read_text(encoding="utf-8")):
+            used = {n.strip() for n in names.split(",") if n.strip() and not n.strip().isupper()}
+            assert used - CONSTANTS - listed == set(), doc.name
+
+
 def test_template_ships_no_real_values():
     assert "BRIDGE_TOKEN = 'CHANGE_ME'" in (TEMPLATE / "utils" / "config.js").read_text(encoding="utf-8")
     assert json.loads((TEMPLATE / "app.json").read_text(encoding="utf-8"))["app"]["appId"] == 20001
