@@ -1,11 +1,11 @@
 # Smartwatch apps only — design
 
-Date: 2026-12-24 · Status: approved, approach B · Branch: `watch-apps-only` · Target version: 0.2.0
+Date: 2026-12-24 · Status: approved, approach B · Branch: `watch-apps-only` · Version: stays 0.1.0
 
 ## 1. Intent
 
 `zepp-os-miniapp` becomes a skill for one thing: **developing apps for Amazfit smartwatches with
-Zepp OS**. Today (0.1.0) it is built around a different job, recording audio on the watch and handing
+Zepp OS**. Before this change it is built around a different job, recording audio on the watch and handing
 it to a companion Android app. That job shapes the template, two of the four references, the Kotlin
 module, several rules in `SKILL.md` and the README.
 
@@ -54,7 +54,7 @@ Anti-goals (a failure even if it works)
 | The template page only makes sense with a receiver: record → queue → upload → confirm | rewritten, not trimmed |
 | The template has a round layout only | the new one adds square |
 | Baseline: 40 Node tests, 15 Python checks. Without `npm install` one Node test fails, because it reads the installed ZML | the new template must pass `npm test` right after being copied |
-| No tag and no release exists on GitHub | 0.2.0 can be the first release; 0.1.0 stays in the changelog and at commit `52f885e` |
+| No tag and no release exists on GitHub | the version stays 0.1.0; the first content remains at commit `52f885e` |
 | The GitHub description says "…and connect them to an Android app" | to be changed by hand at merge time (§5.8) |
 
 Side Service and Settings App are [optional parts](https://docs.zepp.com/docs/guides/architecture/arc/) of
@@ -233,7 +233,7 @@ pick a side silently:
   has.
 - `AGENTS.md`, `CONTRIBUTING.md`, `prompts/chat-assistant.md`: no Android; the prompt asks which screen and
   whether the app needs the Internet.
-- `CHANGELOG.md`: 0.2.0 with what was removed, and where to find it (commit `52f885e`).
+- `CHANGELOG.md`: 0.1.0 rewritten, with what was removed, and where to find it (commit `52f885e`).
 - GitHub description, at merge and with the author's consent: "Agent Skill to build apps for Amazfit
   smartwatches with Zepp OS (Claude, ChatGPT/Codex, Gemini, Cursor...)".
 
