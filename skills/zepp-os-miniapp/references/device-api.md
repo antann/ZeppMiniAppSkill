@@ -5,23 +5,6 @@ in December 2026; what was **tried** on a watch says so. "Level" is the minimum 
 higher than `minVersion` in `app.json`. "Permission" goes in `permissions` of `app.json`. Types:
 `@zeppos/device-types` (4.0.0 does not contain the Recorder: rely on the documentation).
 
-## ZML
-
-`BaseApp`, `BasePage`, `BaseSideService` from `@zeppos/zml/base-{app,page,side}`. Requires API_LEVEL 3.0+. `BaseApp` is mandatory even if empty.
-
-| Call | Effect |
-| --- | --- |
-| `this.request(data, { timeout })` | request with an answer; default 60 s |
-| `this.call(data)` | notification without answer |
-| `onRequest(req, reply)` | `reply(null, data)` or `reply(error)`. Ignore the `method`s you do not know |
-| `onCall(data)` | receives a notification |
-| `this.httpRequest({ method, url, headers, body, timeout }, { timeout })` | `fetch` run in the Side Service; the first `timeout` is 10 s if omitted |
-| `this.sendFile(path, params)` / `onReceivedFile(file)` | file transfer; read `file.filePath` only with `readyState === 'transferred'` |
-| `onSettingsChange({ key, newValue })` | Side Service: values changed in the Settings App |
-| `this.log(…)`, `this.error(…)` | logs; they are functions, not objects |
-
-ZML already splits messages into 3600-byte BLE packets. Application chunks serve to limit memory and the damage of an interruption. Up-to-date guide of the package: `node_modules/@zeppos/zml/SKILL.md`.
-
 ## Sensors
 
 From `@zos/sensor`.
@@ -274,6 +257,12 @@ There is no `setTimeout` in an App Service.
 
 ## UI
 
+| API | Level | Permission | Notes |
+| --- | --- | --- | --- |
+| [`createWidget`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/createWidget/) | 2.0 | – | `createWidget(widget.TEXT, { … })` |
+| [`px`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/utils/px/) | 2.0 | – | from the design width to the real screen |
+| [`getText`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/i18n/getText/) | 2.0 | – | translations |
+
 Absolute coordinates; flex too from API 4.0 (`VIRTUAL_CONTAINER`, `layout`). Draw in `build()`, not in `App.onCreate`.
 
 - Update with `w.setProperty(prop.TEXT, '…')`. Direct setters (`w.text = …`) require 4.0.
@@ -286,7 +275,3 @@ Absolute coordinates; flex too from API 4.0 (`VIRTUAL_CONTAINER`, `layout`). Dra
 - **Single execution** (alarm, notification, event): 600 ms at most, no special permission.
 - **Continuous** (`start({ file, complete_func })` from `@zos/app-service`): `device:os.bg_service` declared and granted at runtime.
 - Not available: UI, timers, power-hungry sensors, `mst*`. File writes only with the screen off or in AOD.
-
-## Settings App
-
-`AppSettingsPage({ build(props) { … } })`. A single life cycle, redrawn at every change of `props.settingsStorage`. It does not talk to the watch directly: it goes through the Side Service. Its logs on a real phone are not visible.

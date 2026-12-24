@@ -34,6 +34,25 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm test
+      - run: node --test tests/patch-zml.test.mjs
+        working-directory: .
+
+  zml-patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: The patch leaves no class field that qjsc rejects
+        run: |
+          mkdir -p "$RUNNER_TEMP/zml/scripts"
+          cp skills/zepp-os-miniapp/scripts/patch-zml.mjs "$RUNNER_TEMP/zml/scripts/"
+          cd "$RUNNER_TEMP/zml"
+          npm init -y
+          npm install --no-audit --no-fund @zeppos/zml@0.0.50
+          node scripts/patch-zml.mjs | grep -E ': [1-9][0-9]* file'
+          ! grep -rl 'class{set=' node_modules/@zeppos/zml/dist
 
   android-bridge:
     runs-on: ubuntu-latest

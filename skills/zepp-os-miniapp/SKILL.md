@@ -53,7 +53,8 @@ Before distributing: replace `appId` (20001 is the sample value) with the one re
 | write or fix `app.json`, devices, permissions, screens | `references/app-json.md` |
 | make watch and Android app talk, convert the audio | `references/android-bridge.md` |
 | change the transfer protocol or write another receiver | `references/protocol.md` |
-| use recorder, files, UI, storage, services, ZML | `references/device-api.md` |
+| use sensors, storage, files, audio, timers, UI, services | `references/device-api.md` |
+| reach the Internet or add settings on the phone (optional) | `references/phone-side.md` |
 
 The protocol has two implementations, `template/utils/transfer.js` and `android-bridge/`: change the document first, then both.
 
@@ -71,15 +72,11 @@ The compiler (`qjsc`) and the runtime are pickier than Node:
 | Symptom | Cause and remedy |
 | --- | --- |
 | `InternalError: unconsistent stack size` in `zeus build` | `qjsc` bug: `await f(await g())` inside `try/finally`, even when the nesting comes from bundling. Leave a single `await` in the `try` |
-| `SyntaxError: invalid property name` in `zeus preview` | ZML 0.0.50 has a class field called `set`. `template/scripts/patch-zml.mjs` rewrites it on `npm install`. Check again when updating ZML |
+| `SyntaxError: invalid property name` in `zeus preview` | ZML 0.0.50 has a class field called `set`. Only for projects with ZML: `scripts/patch-zml.mjs` rewrites it, see `references/phone-side.md` |
 | Recording does not start | `device:os.mic` goes in `app.json` **and** must be requested at runtime with `requestPermission` |
 | 0-byte audio file | Missing subfolder in `data://`, or read before the encoder finished: wait until the size is stable (snippet in `references/device-api.md`) |
 | SHA-256 always `e3b0c442…` | That is the hash of zero bytes: on the Active 2 `@zos/crypto` ignores `Uint8Array` chunks. Use a plain JavaScript SHA-256, see `references/device-api.md` |
 | A `.opus` from the watch does not open elsewhere | It is a Zepp container, not Ogg; on the watch play it with `Player`. See `references/device-api.md` |
-| `httpRequest` "succeeds" but the server answered 500 | ZML does not reject on 4xx/5xx: check `res.status` |
-| `res.body` sometimes a string, sometimes an object | Normal, depends on the phone: handle both |
-| Requests cut after 10 s | Default `fetch` timeout in the Side Service: pass `timeout` in the parameters |
-| `this.log.log is not a function`, page stuck | In ZML pages `this.log` is a function: `this.log(…)`, `this.error(…)` |
 | Timers never fire in an App Service | There is no `setTimeout` there: use `onPerMinute` of the `Time` sensor or `@zos/alarm` |
 | Recording or upload cut short | Screen off = page paused, then closed. Lowering the wrist turns it off too: `setPageBrightTime` **and** `pauseDropWristScreenOff`, see `references/device-api.md` |
 | Images not found | Folders in `assets/` must be named `<target>.<st>`, e.g. `default.r` |

@@ -5,7 +5,7 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { patchSource } from '../scripts/patch-zml.mjs'
+import { patchSource } from '../skills/zepp-os-miniapp/scripts/patch-zml.mjs'
 
 // The watch's qjsc rejects a class field named `set` ("invalid property name").
 const ORIGINAL = 'J=class{set=/* @__PURE__ */ new Set;add(e){this.set.add(e)}}'
@@ -20,11 +20,6 @@ test('already patched source is left unchanged', () => {
   assert.equal(patchSource(once), once)
 })
 
-test('installed zml-app.js no longer has the field', async () => {
-  const src = await readFile(new URL('../node_modules/@zeppos/zml/dist/zml-app.js', import.meta.url), 'utf8')
-  assert.equal(src.includes('class{set='), false)
-})
-
 test('patches when the project is reached through a linked folder', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'patch-zml-'))
   const project = join(dir, 'project')
@@ -33,7 +28,7 @@ test('patches when the project is reached through a linked folder', async () => 
     await mkdir(join(bundle, '..'), { recursive: true })
     await mkdir(join(project, 'scripts'))
     await writeFile(bundle, ORIGINAL)
-    await copyFile(fileURLToPath(new URL('../scripts/patch-zml.mjs', import.meta.url)), join(project, 'scripts/patch-zml.mjs'))
+    await copyFile(fileURLToPath(new URL('../skills/zepp-os-miniapp/scripts/patch-zml.mjs', import.meta.url)), join(project, 'scripts/patch-zml.mjs'))
     await symlink(project, join(dir, 'link'), 'junction')
     execFileSync(process.execPath, [join(dir, 'link/scripts/patch-zml.mjs')])
     assert.equal(await readFile(bundle, 'utf8'), patchSource(ORIGINAL))
