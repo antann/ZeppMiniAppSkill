@@ -24,11 +24,10 @@ A mini app has three parts in **two different places**. Almost every design mist
 
 ## Start
 
-`template/` is a complete project that compiles with `zeus build`. Copy it to the user's workspace and remove what is not needed; do not rewrite it from scratch and do not work inside the skill folder.
+`template/` is a complete watch app, "Daily Count": a counter with a daily goal, today's steps, a history page, round and square screens. It compiles with `zeus build`. Copy it to the user's workspace and remove what is not needed; do not rewrite it from scratch and do not work inside the skill folder.
 
 ```bash
 npm i -g @zeppos/zeus-cli        # Node 22+; then `zeus login`, once
-npm install                      # also patches ZML, see "Common errors"
 npm test                         # no watch needed
 zeus build                       # dist/*.zab
 zeus preview                     # QR code to scan with the Zepp app in developer mode
@@ -39,7 +38,7 @@ Login, QR code and installation are interactive: leave them to the user.
 
 Developer mode: Zepp app → Profile → Settings → About → tap the icon 7 times. It also gives the real logs (Device App and Side Service), screenshots and, on some versions, the watch API_LEVEL.
 
-Before distributing: replace `appId` (20001 is the sample value) with the one registered at console.zepp.com, and `BRIDGE_TOKEN` in `utils/config.js`.
+Before distributing: replace `appId` (20001 is the sample value) with the one registered at console.zepp.com.
 
 ## What to read
 

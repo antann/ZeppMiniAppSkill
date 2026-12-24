@@ -2,29 +2,28 @@
   "configVersion": "v3",
   "app": {
     "appId": 20001,
-    "appName": "Bridge Demo",
+    "appName": "Daily Count",
     "appType": "app",
     "version": { "code": 1, "name": "1.0.0" },
     "icon": "icon.png",
     "vender": "demo",
-    "description": "Record audio and hand it to a local Android app"
+    "description": "Count something every day"
   },
-  "permissions": ["device:os.mic", "device:os.local_storage"],
+  "permissions": ["device:os.local_storage", "data:user.hd.step"],
   "runtime": {
-    "apiVersion": { "compatible": "4.0", "target": "4.0", "minVersion": "4.0" }
+    "apiVersion": { "compatible": "3.0", "target": "3.0", "minVersion": "3.0" }
   },
   "targets": {
     "default": {
       "module": {
-        "page": { "pages": ["page/index"] },
-        "app-side": { "path": "app-side/index" }
+        "page": { "pages": ["page/index", "page/history"] }
       },
-      "platforms": [{ "st": "r", "dw": 480 }]
+      "platforms": [{ "st": "r", "dw": 480 }, { "st": "s", "dw": 390 }]
     }
   },
   "i18n": {
-    "en-US": { "appName": "Bridge Demo" },
-    "it-IT": { "appName": "Bridge Demo" }
+    "en-US": { "appName": "Daily Count" },
+    "it-IT": { "appName": "Daily Count" }
   },
   "defaultLanguage": "en-US"
 }

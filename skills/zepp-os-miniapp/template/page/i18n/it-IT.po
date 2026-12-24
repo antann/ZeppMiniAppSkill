@@ -1,47 +1,35 @@
-msgid "ready"
-msgstr "Pronto"
+msgid "steps"
+msgstr "Passi"
 
-msgid "record"
-msgstr "Registra"
+msgid "goal"
+msgstr "di"
 
-msgid "stop"
-msgstr "Stop"
+msgid "history"
+msgstr "Storico"
 
-msgid "recording"
-msgstr "Registrazione…"
+msgid "last_days"
+msgstr "Ultimi giorni"
 
-msgid "saved"
-msgstr "Salvato"
+msgid "empty"
+msgstr "Ancora niente"
 
-msgid "sending"
-msgstr "Invio"
+msgid "mon"
+msgstr "Lun"
 
-msgid "delivered"
-msgstr "Consegnato al telefono"
+msgid "tue"
+msgstr "Mar"
 
-msgid "waiting_phone"
-msgstr "In attesa del telefono"
+msgid "wed"
+msgstr "Mer"
 
-msgid "no_data"
-msgstr "Nessun audio"
+msgid "thu"
+msgstr "Gio"
 
-msgid "mic_denied"
-msgstr "Microfono negato"
+msgid "fri"
+msgstr "Ven"
 
-msgid "rejected"
-msgstr "Rifiutato dal telefono"
+msgid "sat"
+msgstr "Sab"
 
-msgid "rec_failed"
-msgstr "Registrazione non riuscita"
-
-msgid "err_token"
-msgstr "Token non valido"
-
-msgid "err_version"
-msgstr "Aggiorna l'app sul telefono"
-
-msgid "err_hash"
-msgstr "Invio corrotto, si riprova"
-
-msgid "err_unexpected"
-msgstr "Errore imprevisto"
+msgid "sun"
+msgstr "Dom"

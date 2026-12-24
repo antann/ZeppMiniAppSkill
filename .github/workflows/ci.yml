@@ -32,7 +32,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
       - run: npm test
       - run: node --test tests/patch-zml.test.mjs
         working-directory: .
@@ -67,6 +66,12 @@ jobs:
         with:
           node-version: 22
       - run: npm install -g @zeppos/zeus-cli
-      - run: npm install --no-audit --no-fund
       - run: zeus build
-      - run: ls dist/*.zab
+      - name: The package covers round and square screens
+        run: |
+          python3 - <<'EOF'
+          import glob, json, zipfile
+          zab = zipfile.ZipFile(glob.glob("dist/*.zab")[0])
+          zpks = json.loads(zab.read("manifest.json"))["zpks"]
+          assert {p["screenType"] for z in zpks for p in z["platforms"]} == {"round", "square"}
+          EOF

@@ -1,5 +1,6 @@
 import json
 import re
+import struct
 from pathlib import Path
 
 import pytest
@@ -79,15 +80,25 @@ def test_imported_apis_are_listed():
             assert used - CONSTANTS - listed == set(), doc.name
 
 
-def test_template_ships_no_real_values():
-    assert "BRIDGE_TOKEN = 'CHANGE_ME'" in (TEMPLATE / "utils" / "config.js").read_text(encoding="utf-8")
-    assert json.loads((TEMPLATE / "app.json").read_text(encoding="utf-8"))["app"]["appId"] == 20001
+def test_template_runs_on_the_watch_alone():
+    app = json.loads((TEMPLATE / "app.json").read_text(encoding="utf-8"))
+    assert app["app"]["appId"] == 20001
+    assert app["permissions"] == ["device:os.local_storage", "data:user.hd.step"]
+    assert app["runtime"]["apiVersion"] == {"compatible": "3.0", "target": "3.0", "minVersion": "3.0"}
+    target = app["targets"]["default"]
+    assert set(target["module"]) == {"page"}
+    assert "dependencies" not in json.loads((TEMPLATE / "package.json").read_text(encoding="utf-8"))
+    for shape in [p["st"] for p in target["platforms"]]:
+        icon = (TEMPLATE / "assets" / f"default.{shape}" / "icon.png").read_bytes()
+        assert struct.unpack(">II", icon[16:24]) == (248, 248)
+        for page in target["module"]["page"]["pages"]:
+            assert (TEMPLATE / f"{page}.{shape}.layout.js").is_file()
 
 
 def test_translations_cover_every_key():
-    page = (TEMPLATE / "page" / "index.js").read_text(encoding="utf-8")
-    used = set(re.findall(r"getText\('(\w+)'\)", page)) | set(re.findall(r"\? '(\w+)' : '\w+'\)", page))
-    used |= {"saved", "no_data", "waiting_phone", "err_token", "err_version", "err_hash", "err_unexpected"}
+    pages = "".join(p.read_text(encoding="utf-8") for p in (TEMPLATE / "page").glob("*.js"))
+    used = set(re.findall(r"getText\('(\w+)'\)", pages))
+    assert used
     for po in (TEMPLATE / "page" / "i18n").glob("*.po"):
         assert used == set(re.findall(r'msgid "(\w+)"', po.read_text(encoding="utf-8"))), po.name
 

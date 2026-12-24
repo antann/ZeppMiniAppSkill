@@ -1,47 +1,35 @@
-msgid "ready"
-msgstr "Ready"
+msgid "steps"
+msgstr "Steps"
 
-msgid "record"
-msgstr "Record"
+msgid "goal"
+msgstr "of"
 
-msgid "stop"
-msgstr "Stop"
+msgid "history"
+msgstr "History"
 
-msgid "recording"
-msgstr "Recording…"
+msgid "last_days"
+msgstr "Last days"
 
-msgid "saved"
-msgstr "Saved"
+msgid "empty"
+msgstr "Nothing yet"
 
-msgid "sending"
-msgstr "Sending"
+msgid "mon"
+msgstr "Mon"
 
-msgid "delivered"
-msgstr "Delivered to phone"
+msgid "tue"
+msgstr "Tue"
 
-msgid "waiting_phone"
-msgstr "Waiting for phone"
+msgid "wed"
+msgstr "Wed"
 
-msgid "no_data"
-msgstr "No audio recorded"
+msgid "thu"
+msgstr "Thu"
 
-msgid "mic_denied"
-msgstr "Microphone denied"
+msgid "fri"
+msgstr "Fri"
 
-msgid "rejected"
-msgstr "Refused by phone"
+msgid "sat"
+msgstr "Sat"
 
-msgid "rec_failed"
-msgstr "Recording failed"
-
-msgid "err_token"
-msgstr "Wrong token"
-
-msgid "err_version"
-msgstr "Update the phone app"
-
-msgid "err_hash"
-msgstr "Transfer corrupted, will retry"
-
-msgid "err_unexpected"
-msgstr "Unexpected error"
+msgid "sun"
+msgstr "Sun"

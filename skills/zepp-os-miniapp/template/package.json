@@ -1,11 +1,9 @@
 {
-  "name": "zepp-bridge-demo",
+  "name": "daily-count",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "postinstall": "node scripts/patch-zml.mjs",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./test/register.mjs --test \"test/*.test.mjs\""
   },
-  "dependencies": { "@zeppos/zml": "0.0.50" },
   "devDependencies": { "@zeppos/device-types": "^4.0.0" }
 }
