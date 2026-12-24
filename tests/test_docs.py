@@ -27,6 +27,22 @@ def test_skill_has_no_android_sources():
     assert [p.name for p in skill_files() if p.suffix in {".kt", ".kts", ".java", ".gradle"}] == []
 
 
+def test_skill_folder_is_watch_only():
+    for p in skill_files():
+        if p.suffix == ".png":
+            continue
+        text = p.read_text(encoding="utf-8").lower()
+        assert [t for t in ("kotlin", "gradle", "127.0.0.1", "bridge_") if t in text] == [], p.name
+        assert p.name == "SKILL.md" or "android" not in text, p.name
+
+
+def test_skill_sections():
+    text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    assert re.findall(r"^## (.+)$", text, re.M) == [
+        "What a watch app is made of", "Scope", "Rules", "Start", "What to read", "Designing for the wrist",
+        "JavaScript on the watch", "Common errors", 'Before saying "done"']
+
+
 def test_skill_frontmatter():
     text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     assert text.startswith("---\n")
