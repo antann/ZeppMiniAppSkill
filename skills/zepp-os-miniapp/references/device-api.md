@@ -180,7 +180,7 @@ Size measured on the Active 2: about 2.5 KB per second (147 KB for 60 s).
 With the screen off the page stops and then the system closes the app. Anything that takes longer than the
 screen timeout (a recording, a measurement, a transfer) needs **both** calls, because lowering the wrist turns
 the screen off too; at the end, call both `reset…`. For work that must go on with the app closed, use an App
-Service.
+Service, in `references/background-and-widgets.md`.
 
 ## Hash
 
@@ -246,13 +246,3 @@ There is no `setTimeout` in an App Service.
 | [`home`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/router/home/) | 2.0 | – | to the watch face |
 | [`exit`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/router/exit/) | 2.0 | – | to the list of apps |
 | [`launchApp`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/router/launchApp/) | 2.0 | – | opens another app or a system page |
-
-| Purpose | API |
-| --- | --- |
-| Alarm | `set({ url, time, store: true })` from `@zos/alarm`, UTC seconds |
-
-## App Service
-
-- **Single execution** (alarm, notification, event): 600 ms at most, no special permission.
-- **Continuous** (`start({ file, complete_func })` from `@zos/app-service`): `device:os.bg_service` declared and granted at runtime.
-- Not available: UI, timers, power-hungry sensors, `mst*`. File writes only with the screen off or in AOD.

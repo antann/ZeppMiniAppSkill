@@ -55,7 +55,7 @@ def test_links_resolve(doc):
 
 
 REFERENCES = SKILL / "references"
-API_REFERENCES = ["device-api.md", "ui.md"]
+API_REFERENCES = ["device-api.md", "ui.md", "background-and-widgets.md"]
 API_ROW = re.compile(r"^\| \[`(\w+)`\]\(https://docs\.zepp\.com/docs/reference/\S+/\) \| \d\.\d \|", re.M)
 # Lower-case objects documented on the page of the API that takes them.
 CONSTANTS = {"widget", "prop", "align", "text_style", "event", "id", "codec"}
