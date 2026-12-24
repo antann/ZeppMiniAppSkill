@@ -18,7 +18,7 @@ export function resetWatch(changes = {}) {
 resetWatch()
 
 // @zos/ui, @zos/utils, @zos/i18n
-export const widget = { TEXT: 'TEXT', BUTTON: 'BUTTON' }
+export const widget = { TEXT: 'TEXT', BUTTON: 'BUTTON', FILL_RECT: 'FILL_RECT' }
 export const prop = { TEXT: 'TEXT' }
 export const align = { LEFT: 'LEFT', RIGHT: 'RIGHT', CENTER_H: 'CENTER_H', CENTER_V: 'CENTER_V' }
 export const px = (value) => value

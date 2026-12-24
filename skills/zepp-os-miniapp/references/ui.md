@@ -116,7 +116,8 @@ The template does this already: one layout file per shape, logic in the page onl
 | [`scrollTo`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/page/scrollTo/) | 2.0 | – | `scrollTo({ y: -200 })`: down is negative |
 
 A page taller than the screen scrolls by itself: draw the widgets further down, as
-`page/history.js` does. For long or changing lists use `SCROLL_LIST`.
+`page/history.js` does. It stops where the lowest widget ends: on a round screen leave empty space after the last
+line, or that line stays in the narrow part of the circle (`bottomSpace` in the template). For long or changing lists use `SCROLL_LIST`.
 
 ## Touch, crown, buttons
 

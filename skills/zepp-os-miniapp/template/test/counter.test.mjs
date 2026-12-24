@@ -36,7 +36,7 @@ test('keeps the last 7 days, across the end of the year', () => {
   }
   assert.equal(counter.history().length, 7)
   assert.equal(counter.history()[6].day, '2026-12-28')
-  assert.equal(JSON.parse(store.get('days')).length, 7)
+  assert.ok(JSON.parse(store.get('days')).length <= 14, 'the stored data does not grow forever')
 })
 
 test('days older than a week are not listed under a weekday name', () => {
@@ -57,6 +57,28 @@ test('a clock set back loses nothing', () => {
   clock.day = '2026-12-24'
   assert.equal(counter.count(), 2)
   assert.deepEqual(counter.history().map((entry) => entry.count), [2, 1])
+})
+
+test('a clock that restarts from 1970 does not push out a full week', () => {
+  const { counter, clock } = setup()
+  for (let date = 18; date <= 24; date++) {
+    clock.day = `2026-12-${date}`
+    counter.add()
+  }
+  clock.day = '1970-01-01'
+  counter.add()
+  clock.day = '2026-12-24'
+  assert.equal(counter.history().length, 7)
+  assert.equal(counter.count(), 1)
+})
+
+test('stored days are limited', () => {
+  const { counter, clock, store } = setup()
+  for (let date = 1; date <= 31; date++) {
+    clock.day = dayKey(2026, 12, date)
+    counter.add()
+  }
+  assert.equal(JSON.parse(store.get('days')).length, 14)
 })
 
 for (const stored of ['', '{', 'null', '{}', '5', '[null]', '[{"day":5,"count":1}]', '[{"day":"2026-12-24","count":"x"}]']) {

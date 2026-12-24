@@ -96,6 +96,11 @@ def test_imported_apis_are_listed():
             assert used - CONSTANTS - listed == set(), doc.name
 
 
+def test_examples_do_not_log_sensor_values():
+    for doc in REFERENCES.glob("*.md"):
+        assert re.findall(r"console\.log\(.*\.get\w+\(", doc.read_text(encoding="utf-8")) == [], doc.name
+
+
 def test_template_runs_on_the_watch_alone():
     app = json.loads((TEMPLATE / "app.json").read_text(encoding="utf-8"))
     assert app["app"]["appId"] == 20001

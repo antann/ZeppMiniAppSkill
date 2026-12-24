@@ -25,3 +25,8 @@ export const countCell = (i) => ({
   x: px(250), y: px(124 + ROW * i), w: px(120), h: px(48), text_size: px(32),
   color: WHITE, align_h: align.RIGHT, align_v: align.CENTER_V,
 })
+
+// Black, after `count` days: some room under the last day.
+export const bottomSpace = (count) => ({
+  x: px(0), y: px(124 + ROW * count), w: px(390), h: px(20), color: 0x000000,
+})

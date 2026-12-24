@@ -1,7 +1,8 @@
 // Counts something every day. No @zos imports: storage and clock are passed in,
 // so the rules can be tested in Node.
 const KEY = 'days'
-const KEPT = 7
+const SHOWN = 7
+const KEPT = 14 // more than shown: a wrong clock must not push out good days
 const DAY_MS = 24 * 60 * 60 * 1000
 
 /** 'YYYY-MM-DD'; months are 1-12, as in the Time sensor. */
@@ -61,7 +62,7 @@ export function createCounter(storage, today) {
       const now = dayNumber(today())
       const age = (entry) => now - dayNumber(entry.day)
       return load()
-        .filter((entry) => age(entry) >= 0 && age(entry) < KEPT)
+        .filter((entry) => age(entry) >= 0 && age(entry) < SHOWN)
         .sort((a, b) => age(a) - age(b))
     },
   }

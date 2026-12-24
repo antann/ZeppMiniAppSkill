@@ -151,6 +151,8 @@ Page({
   official sample `application/3.0/notification/app-service/delay.js` in
   [zeppos-samples](https://github.com/zepp-health/zeppos-samples) does it. That sample passes `date` and `ONCE`, which the
   documentation does not have: use `time` or `delay`. Try it first with `delay: 60`.
+- The table does not mention `@zos/i18n` and `@zos/storage` either. `getText` is used by the service of the same sample; if
+  the texts do not appear on the watch, write them in the code. `localStorage` in a service: no example found, try it.
 - If it does not work, set the alarms from the page: one for each time of the day, with `time` and `REPEAT_DAY`.
 - If the app has other alarms, keep the id of this one in `localStorage` instead of cancelling all of them.
 
@@ -175,8 +177,8 @@ text such as `event:os.system.sleep_mode&status=enter`. Level 3.0.
 
 | API | Level | Permission | Notes |
 | --- | --- | --- | --- |
-| [`SecondaryWidget`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/global/SecondaryWidget/) | 2.0 | – | a whole screen, left of the watch face |
-| [`AppWidget`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/global/AppWidget/) | 2.0 | – | Shortcut Card, a strip in the list on the other side |
+| [`SecondaryWidget`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/global/SecondaryWidget/) | 2.0 | – | a whole screen: swipe **left** from the watch face |
+| [`AppWidget`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/global/AppWidget/) | 2.0 | – | Shortcut Card, in the list that opens by swiping **right** from the watch face |
 | [`getAppWidgetSize`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/getAppWidgetSize/) | 2.0 | – | `{ w, h, margin, radius }` of the card |
 | [`setAppWidgetSize`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/setAppWidgetSize/) | 2.0 | – | `{ h }`: 20–60 % of the screen height, 50 % by default |
 

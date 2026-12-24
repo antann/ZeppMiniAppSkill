@@ -25,3 +25,8 @@ export const countCell = (i) => ({
   x: px(270), y: px(120 + ROW * i), w: px(100), h: px(48), text_size: px(32),
   color: WHITE, align_h: align.RIGHT, align_v: align.CENTER_V,
 })
+
+// Black, after `count` days: the last day must scroll up to where the circle is wide enough.
+export const bottomSpace = (count) => ({
+  x: px(0), y: px(120 + ROW * count), w: px(480), h: px(80), color: 0x000000,
+})

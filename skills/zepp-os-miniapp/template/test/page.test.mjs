@@ -14,7 +14,7 @@ async function open(name, shape = 'r') {
   return page
 }
 
-const texts = () => watch.widgets.map((w) => w.text)
+const texts = () => watch.widgets.filter((w) => w.type !== 'FILL_RECT').map((w) => w.text)
 const tap = (text) => watch.widgets.find((w) => w.type === 'BUTTON' && w.text === text).click_func()
 const minute = () => watch.minuteListeners.forEach((callback) => callback())
 
@@ -97,7 +97,7 @@ const onRound = ({ x, y, w, h }) =>
 // The first 64 px of a square screen belong to the status bar.
 const onSquare = ({ x, y, w, h }) => x >= 0 && x + w <= 390 && y >= 64 && y + h <= 450
 
-for (const [shape, visible, width] of [['r', onRound, 480], ['s', onSquare, 390]]) {
+for (const [shape, visible, width, height] of [['r', onRound, 480, 480], ['s', onSquare, 390, 450]]) {
   test(`everything is on the visible part of the screen: ${shape}`, async () => {
     resetWatch()
     await open('index', shape)
@@ -106,9 +106,14 @@ for (const [shape, visible, width] of [['r', onRound, 480], ['s', onSquare, 390]
     assert.deepEqual(watch.widgets.filter((w) => !visible(w)), [])
     resetWatch({ store: new Map([['days', week]]) })
     await open('history', shape)
-    assert.equal(watch.widgets.length, 15)
-    // Title and first two days without scrolling; the page scrolls to the others.
-    assert.deepEqual(watch.widgets.slice(0, 5).filter((w) => !visible(w)), [])
+    const texts = watch.widgets.filter((w) => w.type === 'TEXT')
+    assert.equal(texts.length, 15)
+    // Title and first two days without scrolling; every other day at some point of the scroll,
+    // which ends where the lowest widget ends.
+    assert.deepEqual(texts.slice(0, 5).filter((w) => !visible(w)), [])
+    const end = Math.max(...watch.widgets.map((w) => w.y + w.h)) - height
+    const reachable = (w) => Array.from({ length: end + 1 }, (_, y) => y).some((y) => visible({ ...w, y: w.y - y }))
+    assert.deepEqual(texts.filter((w) => !reachable(w)), [])
     assert.ok(watch.widgets.every((w) => w.x >= 0 && w.x + w.w <= width))
   })
 }

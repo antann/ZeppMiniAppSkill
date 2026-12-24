@@ -38,8 +38,9 @@ From `@zos/sensor`.
 ```js
 import { Step } from '@zos/sensor'
 
+// `label` is a TEXT widget and `prop` comes from '@zos/ui', see `references/ui.md`
 const step = new Step()
-const show = () => console.log(step.getCurrent())
+const show = () => label.setProperty(prop.TEXT, String(step.getCurrent()))
 show()
 step.onChange(show)
 // in onDestroy, with the same function:
