@@ -45,7 +45,8 @@ Before distributing: replace `appId` (20001 is the sample value) with the one re
 | To… | File |
 | --- | --- |
 | write or fix `app.json`, devices, permissions, screens | `references/app-json.md` |
-| use sensors, storage, files, audio, timers, UI, services | `references/device-api.md` |
+| draw pages, handle touch, crown and buttons, round and square screens | `references/ui.md` |
+| use sensors, storage, files, audio, timers, services | `references/device-api.md` |
 | reach the Internet or add settings on the phone (optional) | `references/phone-side.md` |
 
 ## JavaScript on the watch

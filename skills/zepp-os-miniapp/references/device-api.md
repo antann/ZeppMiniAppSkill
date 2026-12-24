@@ -1,6 +1,6 @@
 # Device APIs
 
-What a watch app can use besides the screen. Read in the [official documentation](https://docs.zepp.com/docs/reference/device-app-api/newAPI/)
+What a watch app can use besides the screen, which is in `references/ui.md`. Read in the [official documentation](https://docs.zepp.com/docs/reference/device-app-api/newAPI/)
 in December 2026; what was **tried** on a watch says so. "Level" is the minimum API_LEVEL: it must not be
 higher than `minVersion` in `app.json`. "Permission" goes in `permissions` of `app.json`. Types:
 `@zeppos/device-types` (4.0.0 does not contain the Recorder: rely on the documentation).
@@ -243,32 +243,13 @@ There is no `setTimeout` in an App Service.
 | [`getDeviceInfo`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/device/getDeviceInfo/) | 2.0 | `data:os.device.info` | screen size and shape, model |
 | [`getPackageInfo`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/app/getPackageInfo/) | 2.0 | – | name and version of the app |
 | [`log`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/utils/log/) | 2.0 | – | `log.getLogger('x')` |
-| [`push`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/router/push/) | 2.0 | – | `push({ url, params })`; the parameters reach `onInit` as a string |
-| [`replace`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/router/replace/) | 2.0 | – | as `push`, without a way back |
-| [`back`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/router/back/) | 2.0 | – |  |
 | [`home`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/router/home/) | 2.0 | – | to the watch face |
 | [`exit`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/router/exit/) | 2.0 | – | to the list of apps |
 | [`launchApp`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/router/launchApp/) | 2.0 | – | opens another app or a system page |
 
 | Purpose | API |
 | --- | --- |
-| Buttons | `onKey({ callback })` from `@zos/interaction`, **only with the app open**; a single listener. It cannot launch the app |
 | Alarm | `set({ url, time, store: true })` from `@zos/alarm`, UTC seconds |
-
-## UI
-
-| API | Level | Permission | Notes |
-| --- | --- | --- | --- |
-| [`createWidget`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/ui/createWidget/) | 2.0 | – | `createWidget(widget.TEXT, { … })` |
-| [`px`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/utils/px/) | 2.0 | – | from the design width to the real screen |
-| [`getText`](https://docs.zepp.com/docs/reference/device-app-api/newAPI/i18n/getText/) | 2.0 | – | translations |
-
-Absolute coordinates; flex too from API 4.0 (`VIRTUAL_CONTAINER`, `layout`). Draw in `build()`, not in `App.onCreate`.
-
-- Update with `w.setProperty(prop.TEXT, '…')`. Direct setters (`w.text = …`) require 4.0.
-- `BUTTON`: `normal_color` and `press_color` always together; `setProperty(prop.MORE, …)` also demands `x, y, w, h`.
-- Round screen: corners are not visible. Centred text, side margins of about 60 out of 480.
-- Translations: `page/i18n/en-US.po` and `getText('key')` from `@zos/i18n`.
 
 ## App Service
 
