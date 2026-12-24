@@ -22,7 +22,7 @@ The watch has sensors, storage and audio, but **no network**. The phone parts ar
 ## Scope
 
 - **An Android, iOS or Wear OS app** is outside this skill, and so is the watch half of a private protocol made for one. Say so, do not write that code, and go on with the watch app.
-- **Watch faces**: use <https://github.com/antann/WatchFaceSkill>.
+- **Watch faces** are not apps, and nothing here applies to them. Stop: write no code and no files, not even from memory. Tell the user that this skill does not cover them and that <https://github.com/antann/WatchFaceSkill> does: they can install it and ask again.
 - **Workout Extensions and custom keyboards**: nothing here; start from the official guides for [extensions](https://docs.zepp.com/docs/guides/workout-extension/intro/) and [keyboards](https://docs.zepp.com/docs/guides/keyboard/intro/).
 
 ## Rules
