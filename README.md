@@ -1,17 +1,11 @@
 # Zepp Mini App Skill
 
 An open-source **Agent Skill** that helps an AI assistant (Claude, ChatGPT/Codex, Gemini, Cursor and
-other agents) build **Zepp OS mini apps** for Amazfit watches, and make them talk to **your own Android
-app** without any cloud.
+other agents) build **Zepp OS mini apps** for Amazfit watches.
 
 Zepp OS is a niche platform: assistants tend to invent APIs, mix up what runs on the watch and what
 runs on the phone, and miss traps that only show up on the device. This skill gives them verified
 references, a working project to start from and the fixes found on a real watch.
-
-```
-Device App --BLE (ZML)--> Side Service --HTTP 127.0.0.1--> your Android app
-  (watch)               (phone, in Zepp app)                  (phone)
-```
 
 ## What you get
 
@@ -19,12 +13,9 @@ Device App --BLE (ZML)--> Side Service --HTTP 127.0.0.1--> your Android app
   rules, common errors with their remedy, checks before saying "done".
 - **References**: [`app.json`, devices and permissions](skills/zepp-os-miniapp/references/app-json.md),
   [device APIs](skills/zepp-os-miniapp/references/device-api.md),
-  [Android bridge](skills/zepp-os-miniapp/references/android-bridge.md),
-  [transfer protocol](skills/zepp-os-miniapp/references/protocol.md).
+  [phone side](skills/zepp-os-miniapp/references/phone-side.md).
 - **A mini app template**: records Opus audio, queues it, sends it in chunks to the phone, resumes after
   an interruption and deletes the watch copy only once the phone has confirmed. Node tests included.
-- **The Android side in Kotlin**: loopback server with token, verified import, conversion of the watch's
-  Opus files to playable Ogg. JUnit tests included.
 
 Some of the traps it covers: `unconsistent stack size` in `zeus build`, `invalid property name` in
 `zeus preview`, the `@zos/crypto` digest that ignores its input on the Active 2, `.opus` files that no
@@ -34,7 +25,6 @@ player opens, recordings cut when the wrist drops.
 
 - Node.js 22+ and zeus-cli (`npm install -g @zeppos/zeus-cli`)
 - The Zepp app on your phone with developer mode, and a Zepp developer account to publish
-- Only for the Android bridge: JDK 17+ and Gradle or Android Studio; `minSdk` 26 (Android 8.0) in your app
 
 ## Install the skill
 
@@ -63,8 +53,6 @@ Ask your assistant, in any language:
 
 > Make a mini app for my Amazfit Active 2 that shows today's steps and a button to reset a counter.
 
-> My mini app has to send a recording to my Android app. Set up both sides.
-
 > `zeus build` fails with "unconsistent stack size": find out why.
 
 ### Without an AI
@@ -78,10 +66,6 @@ zeus build
 zeus preview        # scan the QR code with the Zepp app (developer mode)
 ```
 
-The template needs a receiver on the phone: use
-[`android-bridge/`](skills/zepp-os-miniapp/android-bridge) in your Android app and the same token on both
-sides.
-
 ## What has been tried
 
 | | Status |
@@ -90,17 +74,13 @@ sides.
 | Template page as published here | builds with zeus-cli 1.10.3; **not yet tried on a watch in this form** |
 | Other watches and phones | **untested**: reports are welcome |
 
-HTTP to `127.0.0.1` from the Zepp app is not documented by Zepp: it works today, and an update could
-change it. The skill says so to the assistant and suggests trying it first.
-
 ## Repository layout
 
 ```
 skills/zepp-os-miniapp/     the skill (copy this folder)
   SKILL.md                  guide for the AI
-  references/               app-json, device-api, android-bridge, protocol
+  references/               app-json, device-api, phone-side
   template/                 mini app project, with tests
-  android-bridge/           Kotlin receiver, with tests
 prompts/                    prompt for chat assistants
 tools/                      packaging script
 tests/                      checks on documents and zip

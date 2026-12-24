@@ -54,20 +54,6 @@ jobs:
           node scripts/patch-zml.mjs | grep -E ': [1-9][0-9]* file'
           ! grep -rl 'class{set=' node_modules/@zeppos/zml/dist
 
-  android-bridge:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 21
-      - uses: gradle/actions/setup-gradle@v5
-        with:
-          gradle-version: "9.6.1"
-      - run: gradle test
-        working-directory: skills/zepp-os-miniapp/android-bridge
-
   zeus-build:
     # Non-blocking: an npm or Zeus outage must not fail the repository.
     runs-on: ubuntu-latest

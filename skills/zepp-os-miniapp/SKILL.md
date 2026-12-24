@@ -1,6 +1,6 @@
 ---
 name: zepp-os-miniapp
-description: Use when creating, modifying, debugging or reviewing Zepp OS mini apps for Amazfit watches - app.json, Device App pages, Side Service, Settings App, App Service, @zos/* modules, @zeppos/zml, the zeus CLI. Also for any exchange of data, files or audio between an Amazfit watch and an Android app (bridge, loopback 127.0.0.1, BLE), for recording audio from the watch, and for errors such as "unconsistent stack size", "invalid property name", "shake timeout" or a missing permission. Not for watch faces.
+description: Use when creating, modifying, debugging or reviewing Zepp OS mini apps for Amazfit watches - app.json, Device App pages, Side Service, Settings App, App Service, @zos/* modules, @zeppos/zml, the zeus CLI. Also for errors such as "unconsistent stack size", "invalid property name" or a missing permission. Not for watch faces.
 ---
 
 # Zepp OS mini apps (Amazfit)
@@ -13,28 +13,23 @@ A mini app has three parts in **two different places**. Almost every design mist
 | Side Service (`app-side/`) | phone, inside the Zepp app | yes, `fetch` | no |
 | Settings App (`setting/`) | phone, UI inside the Zepp app | no, talks to the Side Service through `settingsStorage` | no |
 
-```
-Device App --BLE (ZML)--> Side Service --HTTP 127.0.0.1--> independent Android app
-```
-
 ## Rules
 
 1. **Never invent an API.** Check name, signature and API_LEVEL in `references/` or at `https://docs.zepp.com/docs/reference/…`. If it is not there, say so.
-2. **Tell apart what is documented, seen in other projects, and tried on the device.** A successful build or the simulator proves nothing about microphone, BLE or bridge.
+2. **Tell apart what is documented, seen in other projects, and tried on the device.** A successful build or the simulator proves nothing about microphone or BLE.
 3. **The watch speaks first.** After every (re)connection the Side Service cannot reach the watch until the watch sends a `request` or `call`.
-4. **The original stays on the watch** until the Android app confirms that it is stored on disk.
-5. Use `@zeppos/zml` for messaging, not a `MessageBuilder` copied from the 1.0/2.0 samples.
-6. **Keep the logic in modules without `@zos/*` imports** and pass the platform in: they can then be tested in Node, as `template/test/` does.
-7. Never write audio, transcripts or tokens to logs. Keep the real token out of git.
+4. Use `@zeppos/zml` for messaging, not a `MessageBuilder` copied from the 1.0/2.0 samples.
+5. **Keep the logic in modules without `@zos/*` imports** and pass the platform in: they can then be tested in Node, as `template/test/` does.
+6. Never write audio, transcripts or tokens to logs. Keep the real token out of git.
 
 ## Start
 
-`template/` is a complete project (record Opus → queue → chunked upload to the Android app) that compiles with `zeus build`. Copy it to the user's workspace and remove what is not needed; do not rewrite it from scratch and do not work inside the skill folder. `android-bridge/` is the matching receiver in Kotlin.
+`template/` is a complete project that compiles with `zeus build`. Copy it to the user's workspace and remove what is not needed; do not rewrite it from scratch and do not work inside the skill folder.
 
 ```bash
 npm i -g @zeppos/zeus-cli        # Node 22+; then `zeus login`, once
 npm install                      # also patches ZML, see "Common errors"
-npm test                         # protocol against a fake phone, no watch needed
+npm test                         # no watch needed
 zeus build                       # dist/*.zab
 zeus preview                     # QR code to scan with the Zepp app in developer mode
 zeus bridge                      # then: connect, install
@@ -51,12 +46,8 @@ Before distributing: replace `appId` (20001 is the sample value) with the one re
 | To… | File |
 | --- | --- |
 | write or fix `app.json`, devices, permissions, screens | `references/app-json.md` |
-| make watch and Android app talk, convert the audio | `references/android-bridge.md` |
-| change the transfer protocol or write another receiver | `references/protocol.md` |
 | use sensors, storage, files, audio, timers, UI, services | `references/device-api.md` |
 | reach the Internet or add settings on the phone (optional) | `references/phone-side.md` |
-
-The protocol has two implementations, `template/utils/transfer.js` and `android-bridge/`: change the document first, then both.
 
 ## JavaScript on the watch
 
@@ -85,5 +76,5 @@ The compiler (`qjsc`) and the runtime are pickier than Node:
 
 - `npm test` passes, `zeus build` ends and there is a `.zab` in `dist/`.
 - Permissions used = permissions declared; every API ≤ `minVersion`.
-- Tried: phone absent, Android app closed, upload interrupted and resumed.
+- With a Side Service, tried: phone absent.
 - Stated what has **not** been tried on the real watch.

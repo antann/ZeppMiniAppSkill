@@ -7,7 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "skills" / "zepp-os-miniapp"
 TEMPLATE = SKILL / "template"
-SKIP_DIRS = {".git", ".superpowers", "__pycache__", ".pytest_cache", "node_modules", "dist", "build", ".gradle", ".kotlin"}
+SKIP_DIRS = {".git", ".superpowers", "__pycache__", ".pytest_cache", "node_modules", "dist"}
 # Untracked: private terms must not be listed in a public file (see CONTRIBUTING.md).
 PRIVATE_TERMS = ROOT / ".private-terms"
 
@@ -16,6 +16,14 @@ def text_files():
     for p in ROOT.rglob("*"):
         if p.is_file() and not SKIP_DIRS & set(p.relative_to(ROOT).parts) and p.suffix != ".png" and p != PRIVATE_TERMS:
             yield p, p.read_text(encoding="utf-8")
+
+
+def skill_files():
+    return [p for p in SKILL.rglob("*") if p.is_file() and not SKIP_DIRS & set(p.relative_to(ROOT).parts)]
+
+
+def test_skill_has_no_android_sources():
+    assert [p.name for p in skill_files() if p.suffix in {".kt", ".kts", ".java", ".gradle"}] == []
 
 
 def test_skill_frontmatter():
@@ -31,7 +39,7 @@ def test_skill_frontmatter():
 
 DOCS = [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md")), *sorted(ROOT.glob("*.md")),
         ROOT / "prompts" / "chat-assistant.md"]
-PREFIXES = ("scripts/", "utils/", "references/", "template/", "android-bridge/", "prompts/", "skills/", "tools/", "tests/")
+PREFIXES = ("scripts/", "utils/", "references/", "template/", "prompts/", "skills/", "tools/", "tests/")
 
 
 @pytest.mark.parametrize("doc", DOCS, ids=lambda p: p.name)

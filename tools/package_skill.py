@@ -10,8 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "zepp-os-miniapp"
 SKILL = ROOT / "skills" / NAME
-# Local leftovers of npm, zeus and Gradle
-SKIP = {"node_modules", "dist", "build", ".gradle", ".kotlin", "package-lock.json"}
+# Local leftovers of npm and zeus
+SKIP = {"node_modules", "dist", "package-lock.json"}
 
 
 def main():
