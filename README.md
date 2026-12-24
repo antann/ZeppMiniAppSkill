@@ -1,29 +1,43 @@
 # Zepp Mini App Skill
 
 An open-source **Agent Skill** that helps an AI assistant (Claude, ChatGPT/Codex, Gemini, Cursor and
-other agents) build **Zepp OS mini apps** for Amazfit watches.
+other agents) build **apps for Amazfit smartwatches** with Zepp OS.
 
 Zepp OS is a niche platform: assistants tend to invent APIs, mix up what runs on the watch and what
-runs on the phone, and miss traps that only show up on the device. This skill gives them verified
-references, a working project to start from and the fixes found on a real watch.
+runs on the phone, and miss traps that only show up on the device. This skill gives them references
+with a source for every API, a working project to start from and the fixes found on a real watch.
+
+```
+            WATCH                                  PHONE (optional)
+  pages · sensors · storage                 inside the Zepp app:
+  alarms · notifications        <-- BLE -->   Side Service   the Internet
+  App Service · widgets                       Settings App   settings
+```
+
+It covers the watch only: it does not produce Android, iOS or Wear OS applications.
 
 ## What you get
 
-- **A guide the AI follows** ([`SKILL.md`](skills/zepp-os-miniapp/SKILL.md)): where each part runs,
-  rules, common errors with their remedy, checks before saying "done".
-- **References**: [`app.json`, devices and permissions](skills/zepp-os-miniapp/references/app-json.md),
+- **A guide the AI follows** ([`SKILL.md`](skills/zepp-os-miniapp/SKILL.md)): scope, rules, design for
+  the wrist, common errors with their remedy, checks before saying "done".
+- **References**, where every API has its minimum API_LEVEL and a link to its official page:
+  [`app.json`, devices and permissions](skills/zepp-os-miniapp/references/app-json.md),
+  [pages and UI](skills/zepp-os-miniapp/references/ui.md),
   [device APIs](skills/zepp-os-miniapp/references/device-api.md),
-  [phone side](skills/zepp-os-miniapp/references/phone-side.md).
-- **A mini app template**: records Opus audio, queues it, sends it in chunks to the phone, resumes after
-  an interruption and deletes the watch copy only once the phone has confirmed. Node tests included.
+  [background work, notifications, widgets and cards](skills/zepp-os-miniapp/references/background-and-widgets.md),
+  [the optional phone side](skills/zepp-os-miniapp/references/phone-side.md).
+- **A watch app to start from**, "Daily Count": a counter with a daily goal, today's steps and the last
+  7 days. Round and square screens, two languages, no dependencies, tests that run in Node.
 
 Some of the traps it covers: `unconsistent stack size` in `zeus build`, `invalid property name` in
-`zeus preview`, the `@zos/crypto` digest that ignores its input on the Active 2, `.opus` files that no
-player opens, recordings cut when the wrist drops.
+`zeus preview`, pages destroyed when another one opens, timers that never fire in an App Service, the
+`@zos/crypto` digest that ignores its input on the Active 2, tasks cut short when the wrist drops.
 
 ## Requirements
 
 - Node.js 22+ and zeus-cli (`npm install -g @zeppos/zeus-cli`)
+- An Amazfit watch with API_LEVEL 3.0 or higher (GTR 4, Balance, Bip 6, Active 2, T-Rex 3 and others:
+  see the [list](skills/zepp-os-miniapp/references/app-json.md#devices))
 - The Zepp app on your phone with developer mode, and a Zepp developer account to publish
 
 ## Install the skill
@@ -51,7 +65,9 @@ for "Agent Skills". Build the zip yourself with `python tools/package_skill.py`
 
 Ask your assistant, in any language:
 
-> Make a mini app for my Amazfit Active 2 that shows today's steps and a button to reset a counter.
+> Make an app for my Amazfit Active 2 that reminds me to drink every two hours.
+
+> Show my heart rate in large digits, on a Bip 6.
 
 > `zeus build` fails with "unconsistent stack size": find out why.
 
@@ -60,7 +76,6 @@ Ask your assistant, in any language:
 ```
 cp -r skills/zepp-os-miniapp/template my-app
 cd my-app
-npm install
 npm test
 zeus build
 zeus preview        # scan the QR code with the Zepp app (developer mode)
@@ -70,20 +85,23 @@ zeus preview        # scan the QR code with the Zepp app (developer mode)
 
 | | Status |
 | --- | --- |
-| Watch–phone bridge, recorder, protocol, SHA-256 | used on an Amazfit Active 2 (Round), firmware 7.26.0.3, with a Galaxy S24 Ultra, Android 17, Zepp app 10.11.2, as part of a larger app |
-| Template page as published here | builds with zeus-cli 1.10.3; **not yet tried on a watch in this form** |
-| Other watches and phones | **untested**: reports are welcome |
+| Recorder, screen kept on, SHA-256 defect | used on an Amazfit Active 2 (Round), firmware 7.26.0.3, as part of a larger app |
+| Template "Daily Count" | builds with zeus-cli 1.10.3 for round and square screens; **not yet tried on a watch** |
+| Everything else in the references | read in the official documentation in December 2026, **not tried** |
+
+Reports from other watches are welcome.
 
 ## Repository layout
 
 ```
 skills/zepp-os-miniapp/     the skill (copy this folder)
   SKILL.md                  guide for the AI
-  references/               app-json, device-api, phone-side
-  template/                 mini app project, with tests
+  references/               app-json, ui, device-api, background-and-widgets, phone-side
+  scripts/                  patch for ZML, only for apps that use the phone
+  template/                 watch app project, with tests
 prompts/                    prompt for chat assistants
 tools/                      packaging script
-tests/                      checks on documents and zip
+tests/                      checks on documents, zip and ZML patch
 ```
 
 To make watch faces instead, see [WatchFaceSkill](https://github.com/antann/WatchFaceSkill).

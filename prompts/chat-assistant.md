@@ -11,9 +11,9 @@ For chat assistants that accept files but do not install skills. The assistant w
    npm install -g @zeppos/zeus-cli
    zeus login
    cd <Project>
-   npm install
    zeus preview        # scan the QR code with the Zepp app (developer mode)
    ```
+   Only if the app uses the Internet or has settings on the phone, run `npm install` before `zeus preview`.
 
 ## Prompt
 
@@ -21,9 +21,9 @@ For chat assistants that accept files but do not install skills. The assistant w
 I uploaded zepp-os-miniapp.zip (an Agent Skill). Unzip it, read zepp-os-miniapp/SKILL.md and the
 references it points to, then follow it. Start from its template, in a folder outside the skill.
 
-- mini app: <what it does>
-- watch: <Amazfit Active 2 Round, or another model>
-- does it talk to an Android app of mine? <yes / no>
+- app: <what it does>
+- watch: <model, for example Amazfit Active 2 Round; or: round / square screen>
+- does it need the Internet? <no / yes, for what>
 
 Do not invent Zepp APIs. If you cannot run zeus here, say so and tell me what to run. Give me the
 project folder as a zip and list what still has to be tried on the real watch.

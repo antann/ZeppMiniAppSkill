@@ -1,6 +1,6 @@
 # Smartwatch apps only — design
 
-Date: 2026-12-24 · Status: draft for approval · Branch: `watch-apps-only` · Target version: 0.2.0
+Date: 2026-12-24 · Status: approved, approach B · Branch: `watch-apps-only` · Target version: 0.2.0
 
 ## 1. Intent
 
