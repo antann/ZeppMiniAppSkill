@@ -9,3 +9,5 @@ package-lock.json
 .private-terms
 .vscode/
 .idea/
+docs/design/
+docs/plans/
