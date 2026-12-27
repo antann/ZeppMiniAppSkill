@@ -7,7 +7,7 @@ Source: https://docs.zepp.com/docs/reference/app-json/ (read in December 2026), 
 | Field | Req. | Notes |
 | --- | --- | --- |
 | `configVersion` | yes | `"v3"` (v1 deprecated) |
-| `app.appId` | yes | number assigned by console.zepp.com. `20001` is the one of the samples; to publish it must match the registered one |
+| `app.appId` | yes | the unique identifier of the app. `20001` is the sample value: change it in every new app, with a random number between 20002 and 30000 while developing, as `zeus create` does; to publish it must match the one registered at console.zepp.com |
 | `app.appName`, `vender`, `description` | yes | it really is spelled `vender` |
 | `app.appType` | yes | `app` or `watchface` |
 | `app.version` | yes | `{ code, name }`: `code` ever-increasing integer, `name` `x.y.z` |

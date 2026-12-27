@@ -86,7 +86,7 @@ zeus preview        # scan the QR code with the Zepp app (developer mode)
 | | Status |
 | --- | --- |
 | Recorder, screen kept on, SHA-256 defect | used on an Amazfit Active 2 (Round), firmware 7.26.0.3, as part of a larger app |
-| Template "Daily Count" | builds with zeus-cli 1.10.3 for round and square screens; **not yet tried on a watch** |
+| Template "Daily Count" | used on an Amazfit Active 2 (Round), firmware 7.26.0.3: counter, vibration, steps, saved data, history. Square screens: builds with zeus-cli 1.10.3, **not yet tried on a watch** |
 | Everything else in the references | read in the official documentation in December 2026, **not tried** |
 
 Reports from other watches are welcome.

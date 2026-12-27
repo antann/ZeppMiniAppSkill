@@ -53,7 +53,7 @@ Login, QR code and installation are interactive: leave them to the user.
 
 Developer mode: Zepp app → Profile → Settings → About → tap the icon 7 times. It also gives the real logs, screenshots and, on some versions, the API_LEVEL of the watch.
 
-Before distributing, replace `appId` (20001 is the sample value) with the one registered at console.zepp.com.
+**Change `appId` as soon as you copy the template.** It is what identifies an app: two different apps with the same number clash. For every new app pick a random integer between 20002 and 30000, the range `zeus create` uses, check that none of the user's other projects has it, and tell the user which one you used. Never leave 20001, the sample value. When modifying an existing app keep its `appId`, unless it is still 20001. Before distributing, replace it with the one registered at console.zepp.com.
 
 ## What to read
 
@@ -103,6 +103,7 @@ The [JavaScript page](https://docs.zepp.com/docs/guides/framework/device/js-supp
 ## Before saying "done"
 
 - `npm test` passes, and `zeus build` leaves a `.zab` in `dist/`.
+- `appId` is not 20001, nor the one of another app of the user.
 - Permissions used = permissions declared; every API ≤ `minVersion`.
 - Round **and** square: a layout and an image folder for each, or the missing one left out of `platforms` on purpose.
 - With a Side Service, tried without the phone.

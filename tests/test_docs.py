@@ -116,6 +116,14 @@ def test_template_runs_on_the_watch_alone():
             assert (TEMPLATE / f"{page}.{shape}.layout.js").is_file()
 
 
+def test_new_apps_change_the_sample_app_id():
+    skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    start = skill.split("\n## Start\n")[1].split("\n## ")[0]
+    done = skill.split('\n## Before saying "done"\n')[1]
+    assert "**Change `appId` as soon as you copy the template.**" in start
+    assert "`appId` is not 20001" in done
+
+
 def test_translations_cover_every_key():
     pages = "".join(p.read_text(encoding="utf-8") for p in (TEMPLATE / "page").glob("*.js"))
     used = set(re.findall(r"getText\('(\w+)'\)", pages))

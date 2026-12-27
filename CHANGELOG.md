@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-27
+
+- The skill now tells the assistant to give every new app its own `appId` as soon as it copies the template.
+  Before, it only said so for publishing, so different apps could share the sample value 20001.
+- "Daily Count" tried on an Amazfit Active 2 (Round), firmware 7.26.0.3. Not yet tried on square screens.
+
 ## 0.1.0 — 2026-12-24
 
 Replaces the first content published as 0.1.0 on 2026-12-23, which was never tagged or released. The skill
